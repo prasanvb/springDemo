@@ -166,7 +166,8 @@ sequenceDiagram
 
 ## 7. Configuration in Spring Boot
 
-- Centralized config via [`application.properties`](src/main/resources/application.properties) or [`application.yml`](src/test/resources/application.yml)
+- [Spring Boot Common Application properties](https://docs.spring.io/spring-boot/appendix/application-properties/index.html#appendix.application-properties.web)
+- Centralized config via [application.properties](src/main/resources/application.properties) or [application.yml](src/test/resources/application.yml)
 - Can have separate configurations for `src/main/resources` and `src/test/resources`
 - Environment variable convention: convert property keys to uppercase and replacing `.` with `_`.
   - Example: `server.port` → `SERVER_PORT`.
@@ -181,7 +182,7 @@ sequenceDiagram
 - **Order of config resolution** (lowest → highest precedence):
   1. Default configs (inside jars).
   2. Application Level environment variables `application.properties` / `application.yml`.
-  3. `Edit Configurations...` environment variables `SERVER_PORT=8383`.
+  3. `Configurations` → `Edit...` environment variables `SERVER_PORT=8383`.
   4. OS level environment variables set from terminal `env` (e.g., `export SERVER_PORT=9090`).
   5. Command-line arguments passed during project execution (`--server.port=9090`).
 - Transcript tip: This layered approach makes Spring Boot suitable for Docker/Kubernetes deployments → config via env vars at runtime.
